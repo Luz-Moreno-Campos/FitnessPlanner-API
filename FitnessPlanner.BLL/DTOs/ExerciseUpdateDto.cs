@@ -2,7 +2,7 @@
 
 namespace FitnessPlanner.BLL.DTOs.Exercises
 {
-    public class UpdateExerciseDto
+    public class ExerciseUpdateDto
     {
         [Required]
         [StringLength(100, MinimumLength = 2)]

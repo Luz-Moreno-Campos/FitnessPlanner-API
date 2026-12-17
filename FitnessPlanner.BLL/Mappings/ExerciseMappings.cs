@@ -26,7 +26,7 @@ namespace FitnessPlanner.BLL.Mappings
             };
         }
 
-        public static void UpdateFromDto(this Exercise exercise,UpdateExerciseDto updateDto)
+        public static void UpdateFromDto(this Exercise exercise,ExerciseUpdateDto updateDto)
         {
             exercise.Name = updateDto.Name;
             exercise.Description = updateDto.Description;

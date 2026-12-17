@@ -60,7 +60,7 @@ namespace FitnessPlanner.BLL.Services
             return exercise.ToDto();
         }
 
-        public async Task<ExerciseReadDto> UpdateAsync(int id,UpdateExerciseDto dto)
+        public async Task<ExerciseReadDto> UpdateAsync(int id,ExerciseUpdateDto dto)
         {
             var exercise = await _exerciseRepository.GetByIdAsync(id);
 

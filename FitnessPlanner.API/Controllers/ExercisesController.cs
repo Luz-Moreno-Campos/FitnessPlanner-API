@@ -63,7 +63,7 @@ namespace FitnessPlanner.API.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult<ExerciseReadDto>> Update(int id,UpdateExerciseDto dto)
+        public async Task<ActionResult<ExerciseReadDto>> Update(int id,ExerciseUpdateDto dto)
         {
             var exercise = await _exerciseService
                 .UpdateAsync(id, dto);
