@@ -24,7 +24,8 @@ Fitness Planner API provides a structured solution that allows users to create p
 
 - User management
 - Workout plan management
-- Exercise management
+- Workout plan exercises: add, update and remove exercises in a plan, each with its own sets, reps, weight and rest time
+- Exercise management, including the muscle groups each exercise targets
 - Muscle group management
 - Complex exercise search endpoint
 - Pagination support
@@ -33,6 +34,7 @@ Fitness Planner API provides a structured solution that allows users to create p
 - Service layer business logic
 - Global exception handling
 - Input validation using Data Annotations
+- Automated tests (xUnit) with an in-memory SQLite database
 - Swagger/OpenAPI documentation
 
 ### Future Enhancements
@@ -105,6 +107,7 @@ Exercise
 
 ```http
 GET     /api/users
+GET     /api/users/{id}
 POST    /api/users
 DELETE  /api/users/{id}
 ```
@@ -136,6 +139,34 @@ PUT     /api/workoutplans/{id}
 DELETE  /api/workoutplans/{id}
 ```
 
+### Exercises inside a workout plan
+
+```http
+POST    /api/workoutplans/{id}/exercises
+PUT     /api/workoutplans/{id}/exercises/{exerciseId}
+DELETE  /api/workoutplans/{id}/exercises/{exerciseId}
+```
+
+`GET /api/workoutplans` and `GET /api/workoutplans/{id}` return each plan with its exercises:
+
+```json
+{
+  "workoutPlanId": 2,
+  "title": "Upper Body Strength",
+  "difficulty": "Intermediate",
+  "durationMinutes": 60,
+  "userId": 2,
+  "exercises": [
+    { "workoutExerciseId": 3, "exerciseId": 1, "exerciseName": "Bench Press",
+      "sets": 4, "reps": 8, "weightKg": 60, "restSeconds": 90 }
+  ]
+}
+```
+
+An exercise can appear only once in a plan. Adding it twice returns `409 Conflict`.
+
+When creating or updating an exercise, `muscleGroupIds` sets the muscle groups it targets. On update, leaving it out keeps the current muscle groups.
+
 ---
 
 ## Complex Query Endpoint
@@ -156,7 +187,7 @@ pageSize=10
 
 - Dynamic multi-field filtering
 - Many-to-many relationship queries
-- LINQ-based filtering
+- LINQ-based filtering, translated to SQL so filtering and paging run in the database
 - Pagination support
 
 ---
@@ -186,6 +217,11 @@ Global error handling is implemented using ASP.NET Core `IExceptionHandler`.
 
 The API returns RFC 7807 compliant `ProblemDetails` responses.
 
+- Missing records return `404`.
+- Business-rule conflicts (duplicate name or email, exercise already in a plan) return `409`.
+- Database constraint violations, such as deleting an exercise that is still used in a plan, also return `409`, without exposing database details.
+- Unexpected errors are logged and return a generic `500`.
+
 Supported status codes:
 
 ```text
@@ -208,6 +244,8 @@ Pagination is implemented on collection endpoints using:
 ?pageNumber=1&pageSize=10
 ```
 
+`pageNumber` starts at 1 and `pageSize` defaults to 10 with a maximum of 100. Results are ordered by id.
+
 Supported endpoints:
 
 ```http
@@ -220,17 +258,39 @@ GET /api/exercises/search
 
 ## Running the Project
 
+Requirements: the .NET 9 SDK and a SQL Server instance (SQL Server Express or LocalDB is fine).
+
 1. Clone the repository.
-2. Open the solution in Visual Studio.
-3. Verify the SQL Server connection string.
-4. Build and run the application.
-5. Open Swagger:
+2. Set the `DefaultConnection` connection string in `FitnessPlanner.API/appsettings.json` (or in user secrets or an environment variable) to point to your SQL Server.
+3. Run the API:
+
+```bash
+dotnet run --project FitnessPlanner.API
+```
+
+4. Open Swagger (Development environment):
 
 ```text
 https://localhost:<port>/swagger
 ```
 
-The database is automatically created and seeded during application startup.
+On startup the application applies the EF Core migrations, which creates the database if it does not exist, and then seeds it with sample muscle groups, exercises, users and workout plans.
+
+---
+
+## Running the Tests
+
+```bash
+dotnet test
+```
+
+The tests run the real services and repositories against an in-memory SQLite database, so unique indexes and foreign keys are enforced. They cover:
+
+- Pagination limits
+- Exercise create, update, delete and the muscle-group search
+- User rules (duplicate email, delete cascade)
+- Workout plans and the exercises inside them
+- The global exception handler status codes
 
 ---
 
