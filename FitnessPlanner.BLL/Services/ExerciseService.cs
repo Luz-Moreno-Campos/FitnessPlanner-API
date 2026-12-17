@@ -16,15 +16,7 @@ namespace FitnessPlanner.BLL.Services
 
         public async Task<List<ExerciseReadDto>> GetAllAsync(int pageNumber,int pageSize)
         {
-            if (pageNumber < 1)
-            {
-                pageNumber = 1;
-            }
-
-            if (pageSize < 1)
-            {
-                pageSize = 10;
-            }
+            (pageNumber, pageSize) = Paging.Normalize(pageNumber, pageSize);
 
             var exercises = await _exerciseRepository.GetAllAsync(pageNumber, pageSize);
 
@@ -94,15 +86,7 @@ namespace FitnessPlanner.BLL.Services
             int pageNumber,
             int pageSize)
         {
-            if (pageNumber < 1)
-            {
-                pageNumber = 1;
-            }
-
-            if (pageSize < 1)
-            {
-                pageSize = 10;
-            }
+            (pageNumber, pageSize) = Paging.Normalize(pageNumber, pageSize);
 
             var exercises = await _exerciseRepository
                 .SearchAsync(

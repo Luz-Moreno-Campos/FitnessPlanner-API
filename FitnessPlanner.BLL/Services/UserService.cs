@@ -15,15 +15,7 @@ namespace FitnessPlanner.BLL.Services
 
         public async Task<List<UserReadDto>> GetAllAsync(int pageNumber,int pageSize)
         {
-            if (pageNumber < 1)
-            {
-                pageNumber = 1;
-            }
-
-            if (pageSize < 1)
-            {
-                pageSize = 10;
-            }
+            (pageNumber, pageSize) = Paging.Normalize(pageNumber, pageSize);
 
             var users = await _userRepository.GetAllAsync(pageNumber, pageSize);
 

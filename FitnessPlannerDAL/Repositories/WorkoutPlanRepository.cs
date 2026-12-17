@@ -16,6 +16,7 @@ namespace FitnessPlanner.DAL.Repositories
         public async Task<List<WorkoutPlan>> GetAllAsync(int pageNumber, int pageSize)
         {
             return await _context.WorkoutPlans
+                .OrderBy(wp => wp.WorkoutPlanId)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();

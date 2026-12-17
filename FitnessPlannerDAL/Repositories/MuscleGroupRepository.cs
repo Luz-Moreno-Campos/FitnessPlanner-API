@@ -15,7 +15,10 @@ namespace FitnessPlanner.DAL.Repositories
 
         public async Task<List<MuscleGroup>> GetAllAsync()
         {
-            return await _context.MuscleGroups.ToListAsync();
+            return await _context.MuscleGroups
+                .OrderBy(mg => mg.Name)
+                .ToListAsync();
         }
+
     }
 }

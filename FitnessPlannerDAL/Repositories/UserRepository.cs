@@ -16,6 +16,7 @@ namespace FitnessPlanner.DAL.Repositories
         public async Task<List<User>> GetAllAsync(int pageNumber, int pageSize)
         {
             return await _context.Users
+                .OrderBy(u => u.UserId)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
