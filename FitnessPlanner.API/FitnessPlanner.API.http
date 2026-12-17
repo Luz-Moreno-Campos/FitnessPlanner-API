@@ -1,6 +1,68 @@
 @FitnessPlanner.API_HostAddress = http://localhost:5109
 
-GET {{FitnessPlanner.API_HostAddress}}/weatherforecast/
+### Users
+GET {{FitnessPlanner.API_HostAddress}}/api/users?pageNumber=1&pageSize=10
 Accept: application/json
 
 ###
+GET {{FitnessPlanner.API_HostAddress}}/api/users/1
+Accept: application/json
+
+###
+POST {{FitnessPlanner.API_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Lopez",
+  "email": "ana.lopez@email.com"
+}
+
+### Muscle groups
+GET {{FitnessPlanner.API_HostAddress}}/api/musclegroups
+Accept: application/json
+
+### Exercises
+GET {{FitnessPlanner.API_HostAddress}}/api/exercises/search?muscleGroup=Chest&equipment=Barbell&pageNumber=1&pageSize=10
+Accept: application/json
+
+###
+POST {{FitnessPlanner.API_HostAddress}}/api/exercises
+Content-Type: application/json
+
+{
+  "name": "Dumbbell Fly",
+  "description": "Chest isolation exercise",
+  "equipment": "Dumbbells",
+  "muscleGroupIds": [1]
+}
+
+### Workout plans
+GET {{FitnessPlanner.API_HostAddress}}/api/workoutplans/2
+Accept: application/json
+
+###
+POST {{FitnessPlanner.API_HostAddress}}/api/workoutplans/1/exercises
+Content-Type: application/json
+
+{
+  "exerciseId": 8,
+  "sets": 3,
+  "reps": 1,
+  "weightKg": 0,
+  "restSeconds": 45
+}
+
+###
+PUT {{FitnessPlanner.API_HostAddress}}/api/workoutplans/1/exercises/8
+Content-Type: application/json
+
+{
+  "sets": 4,
+  "reps": 1,
+  "weightKg": 0,
+  "restSeconds": 60
+}
+
+###
+DELETE {{FitnessPlanner.API_HostAddress}}/api/workoutplans/1/exercises/8
