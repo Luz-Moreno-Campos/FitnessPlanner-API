@@ -9,12 +9,11 @@ namespace FitnessPlanner.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-
             builder.Services.AddDbContext<FitnessPlannerDbContext>(options =>
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -23,35 +22,30 @@ namespace FitnessPlanner.API
             builder.Services.AddProblemDetails();
             builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
-          
             builder.Services.AddScoped<UserRepository>();
             builder.Services.AddScoped<ExerciseRepository>();
             builder.Services.AddScoped<WorkoutPlanRepository>();
             builder.Services.AddScoped<MuscleGroupRepository>();
 
-     
             builder.Services.AddScoped<UserService>();
             builder.Services.AddScoped<ExerciseService>();
             builder.Services.AddScoped<WorkoutPlanService>();
             builder.Services.AddScoped<MuscleGroupService>();
 
-        
             builder.Services.AddOpenApi();
-
 
             var app = builder.Build();
 
             app.UseExceptionHandler();
 
-
+            // Create the database (applying any pending migrations) and seed it on startup.
             using (var scope = app.Services.CreateScope())
             {
                 var context = scope.ServiceProvider
                     .GetRequiredService<FitnessPlannerDbContext>();
 
-                SeedData.InitializeAsync(context)
-                    .GetAwaiter()
-                    .GetResult();
+                await context.Database.MigrateAsync();
+                await SeedData.InitializeAsync(context);
             }
 
             // Configure HTTP request pipeline for Development environments
@@ -67,14 +61,14 @@ namespace FitnessPlanner.API
                     options.RoutePrefix = "swagger"; // Available at http://localhost:<port>/swagger
                 });
             }
+
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
 
-
             app.MapControllers();
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }
