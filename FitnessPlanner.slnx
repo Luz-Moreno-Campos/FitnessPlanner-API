@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="FitnessPlanner.API/FitnessPlanner.API.csproj" />
   <Project Path="FitnessPlanner.BLL/FitnessPlanner.BLL.csproj" />
+  <Project Path="FitnessPlanner.Tests/FitnessPlanner.Tests.csproj" />
   <Project Path="FitnessPlannerDAL/FitnessPlanner.DAL.csproj" />
   <Project Path="Models/FitnessPlanner.Models.csproj" />
 </Solution>
