@@ -25,13 +25,21 @@ namespace FitnessPlanner.API.Controllers
             return Ok(users);
         }
 
+        [HttpGet("{id}")]
+        public async Task<ActionResult<UserReadDto>> GetById(int id)
+        {
+            var user = await _userService.GetByIdAsync(id);
+
+            return Ok(user);
+        }
+
         [HttpPost]
         public async Task<ActionResult<UserReadDto>> Create(UserCreateDto dto)
         {
             var user = await _userService.CreateAsync(dto);
 
             return CreatedAtAction(
-                nameof(GetAll),
+                nameof(GetById),
                 new { id = user.UserId },
                 user);
         }

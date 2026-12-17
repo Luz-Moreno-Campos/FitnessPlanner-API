@@ -22,6 +22,18 @@ namespace FitnessPlanner.BLL.Services
             return users.ToDtoList();
         }
 
+        public async Task<UserReadDto> GetByIdAsync(int id)
+        {
+            var user = await _userRepository.GetByIdAsync(id);
+
+            if (user == null)
+            {
+                throw new KeyNotFoundException($"User with ID {id} was not found.");
+            }
+
+            return user.ToDto();
+        }
+
         public async Task<UserReadDto> CreateAsync(UserCreateDto dto)
         {
             var existingUser = await _userRepository.GetByEmailAsync(dto.Email);
