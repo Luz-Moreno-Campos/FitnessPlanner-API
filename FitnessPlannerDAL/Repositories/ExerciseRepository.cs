@@ -16,6 +16,8 @@ namespace FitnessPlanner.DAL.Repositories
         public async Task<List<Exercise>> GetAllAsync(int pageNumber, int pageSize)
         {
             return await _context.Exercises
+                .Include(e => e.MuscleGroups)
+                .OrderBy(e => e.ExerciseId)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
@@ -24,6 +26,7 @@ namespace FitnessPlanner.DAL.Repositories
         public async Task<Exercise?> GetByIdAsync(int id)
         {
             return await _context.Exercises
+                .Include(e => e.MuscleGroups)
                 .FirstOrDefaultAsync(e => e.ExerciseId == id);
         }
 
@@ -39,29 +42,26 @@ namespace FitnessPlanner.DAL.Repositories
             int pageNumber,
             int pageSize)
         {
-            var exercises = await _context.Exercises
-                .Include(e => e.MuscleGroups)
-                .ToListAsync();
+            // Filtering and paging run in the database, not in memory.
+            IQueryable<Exercise> query = _context.Exercises
+                .Include(e => e.MuscleGroups);
 
             if (!string.IsNullOrWhiteSpace(muscleGroup))
             {
-                exercises = exercises
-                    .Where(e => e.MuscleGroups.Any(
-                        mg => mg.Name == muscleGroup))
-                    .ToList();
+                query = query.Where(e => e.MuscleGroups.Any(
+                    mg => mg.Name == muscleGroup));
             }
 
             if (!string.IsNullOrWhiteSpace(equipment))
             {
-                exercises = exercises
-                    .Where(e => e.Equipment.Contains(equipment))
-                    .ToList();
+                query = query.Where(e => e.Equipment.Contains(equipment));
             }
 
-            return exercises
+            return await query
+                .OrderBy(e => e.ExerciseId)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
-                .ToList();
+                .ToListAsync();
         }
 
         public async Task AddAsync(Exercise exercise)

@@ -1,4 +1,4 @@
-﻿namespace FitnessPlanner.BLL.DTOs.Exercises
+namespace FitnessPlanner.BLL.DTOs.Exercises
 {
     public class ExerciseReadDto
     {
@@ -9,5 +9,7 @@
         public string Description { get; set; } = string.Empty;
 
         public string Equipment { get; set; } = string.Empty;
+
+        public List<string> MuscleGroups { get; set; } = new();
     }
 }

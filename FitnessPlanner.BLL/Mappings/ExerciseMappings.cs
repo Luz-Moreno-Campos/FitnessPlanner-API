@@ -12,7 +12,11 @@ namespace FitnessPlanner.BLL.Mappings
                 ExerciseId = exercise.ExerciseId,
                 Name = exercise.Name,
                 Description = exercise.Description,
-                Equipment = exercise.Equipment
+                Equipment = exercise.Equipment,
+                MuscleGroups = exercise.MuscleGroups
+                    .Select(mg => mg.Name)
+                    .OrderBy(name => name)
+                    .ToList()
             };
         }
 
@@ -26,7 +30,7 @@ namespace FitnessPlanner.BLL.Mappings
             };
         }
 
-        public static void UpdateFromDto(this Exercise exercise,UpdateExerciseDto updateDto)
+        public static void UpdateFromDto(this Exercise exercise,ExerciseUpdateDto updateDto)
         {
             exercise.Name = updateDto.Name;
             exercise.Description = updateDto.Description;

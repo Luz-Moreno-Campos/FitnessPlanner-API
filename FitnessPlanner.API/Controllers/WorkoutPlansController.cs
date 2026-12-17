@@ -68,5 +68,41 @@ namespace FitnessPlanner.API.Controllers
 
             return NoContent();
         }
+
+        [HttpPost("{id}/exercises")]
+        public async Task<ActionResult<WorkoutExerciseReadDto>> AddExercise(
+            int id,
+            WorkoutExerciseCreateDto dto)
+        {
+            var workoutExercise = await _workoutPlanService
+                .AddExerciseAsync(id, dto);
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id },
+                workoutExercise);
+        }
+
+        [HttpPut("{id}/exercises/{exerciseId}")]
+        public async Task<ActionResult<WorkoutExerciseReadDto>> UpdateExercise(
+            int id,
+            int exerciseId,
+            WorkoutExerciseUpdateDto dto)
+        {
+            var workoutExercise = await _workoutPlanService
+                .UpdateExerciseAsync(id, exerciseId, dto);
+
+            return Ok(workoutExercise);
+        }
+
+        [HttpDelete("{id}/exercises/{exerciseId}")]
+        public async Task<IActionResult> RemoveExercise(
+            int id,
+            int exerciseId)
+        {
+            await _workoutPlanService.RemoveExerciseAsync(id, exerciseId);
+
+            return NoContent();
+        }
     }
 }

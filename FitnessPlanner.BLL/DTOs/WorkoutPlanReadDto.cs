@@ -1,5 +1,3 @@
-﻿
-
 namespace FitnessPlanner.BLL.DTOs.WorkoutPlans;
 
 public class WorkoutPlanReadDto
@@ -13,4 +11,6 @@ public class WorkoutPlanReadDto
     public int DurationMinutes { get; set; }
 
     public int UserId { get; set; }
+
+    public List<WorkoutExerciseReadDto> Exercises { get; set; } = new();
 }
