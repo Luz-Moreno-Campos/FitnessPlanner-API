@@ -12,7 +12,11 @@ namespace FitnessPlanner.BLL.Mappings
                 ExerciseId = exercise.ExerciseId,
                 Name = exercise.Name,
                 Description = exercise.Description,
-                Equipment = exercise.Equipment
+                Equipment = exercise.Equipment,
+                MuscleGroups = exercise.MuscleGroups
+                    .Select(mg => mg.Name)
+                    .OrderBy(name => name)
+                    .ToList()
             };
         }
 

@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace FitnessPlanner.BLL.DTOs.Exercises
 {
@@ -14,5 +14,11 @@ namespace FitnessPlanner.BLL.DTOs.Exercises
         [Required]
         [StringLength(100)]
         public string Equipment { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Ids of the muscle groups the exercise targets.
+        /// Optional.
+        /// </summary>
+        public List<int>? MuscleGroupIds { get; set; }
     }
 }

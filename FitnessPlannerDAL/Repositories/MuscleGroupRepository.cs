@@ -20,5 +20,13 @@ namespace FitnessPlanner.DAL.Repositories
                 .ToListAsync();
         }
 
+        public async Task<List<MuscleGroup>> GetByIdsAsync(IEnumerable<int> ids)
+        {
+            var idList = ids.ToList();
+
+            return await _context.MuscleGroups
+                .Where(mg => idList.Contains(mg.MuscleGroupId))
+                .ToListAsync();
+        }
     }
 }
