@@ -23,16 +23,6 @@ namespace FitnessPlanner.API
             builder.Services.AddProblemDetails();
             builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
-            builder.Services.AddDbContext<FitnessPlannerDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
-
-            builder.Services.AddControllers();
-
-            builder.Services.AddProblemDetails();
-
-            builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
-
           
             builder.Services.AddScoped<UserRepository>();
             builder.Services.AddScoped<ExerciseRepository>();
