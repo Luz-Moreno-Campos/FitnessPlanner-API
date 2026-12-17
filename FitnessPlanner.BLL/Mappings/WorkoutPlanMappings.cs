@@ -13,7 +13,11 @@ namespace FitnessPlanner.BLL.Mappings
                 Title = workoutPlan.Title,
                 Difficulty = workoutPlan.Difficulty,
                 DurationMinutes = workoutPlan.DurationMinutes,
-                UserId = workoutPlan.UserId
+                UserId = workoutPlan.UserId,
+                Exercises = workoutPlan.WorkoutExercises
+                    .OrderBy(we => we.WorkoutExerciseId)
+                    .Select(we => we.ToDto())
+                    .ToList()
             };
         }
 

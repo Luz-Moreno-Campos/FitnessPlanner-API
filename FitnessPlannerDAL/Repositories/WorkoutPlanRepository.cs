@@ -16,6 +16,8 @@ namespace FitnessPlanner.DAL.Repositories
         public async Task<List<WorkoutPlan>> GetAllAsync(int pageNumber, int pageSize)
         {
             return await _context.WorkoutPlans
+                .Include(wp => wp.WorkoutExercises)
+                    .ThenInclude(we => we.Exercise)
                 .OrderBy(wp => wp.WorkoutPlanId)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
@@ -25,6 +27,8 @@ namespace FitnessPlanner.DAL.Repositories
         public async Task<WorkoutPlan?> GetByIdAsync(int id)
         {
             return await _context.WorkoutPlans
+                .Include(wp => wp.WorkoutExercises)
+                    .ThenInclude(we => we.Exercise)
                 .FirstOrDefaultAsync(wp => wp.WorkoutPlanId == id);
         }
 
