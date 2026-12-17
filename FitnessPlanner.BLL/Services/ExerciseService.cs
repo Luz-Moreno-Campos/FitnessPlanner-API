@@ -70,6 +70,13 @@ namespace FitnessPlanner.BLL.Services
                 throw new KeyNotFoundException($"Exercise with ID {id} was not found.");
             }
 
+            var sameName = await _exerciseRepository.GetByNameAsync(dto.Name);
+
+            if (sameName != null && sameName.ExerciseId != id)
+            {
+                throw new InvalidOperationException($"Exercise with name {dto.Name} already exists.");
+            }
+
             exercise.UpdateFromDto(dto);
 
             // null means "keep the current muscle groups"
